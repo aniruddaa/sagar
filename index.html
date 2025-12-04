@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सागर पाचर्णे - राजकीय पोर्टफोलियो</title>
+    <link rel="stylesheet" href="framework.css">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #9333ea);
+            color: white;
+            padding: 120px 0 80px 0;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-name {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-name h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .hero-name p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero-images {
+            flex: 1;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .hero-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.6s ease-out 0.2s both;
+        }
+
+        /* Section Spacing */
+        section {
+            padding: 5rem 0;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Card Hover Effect */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Icon styling */
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Video Gallery */
+        .video-card {
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+
+        .video-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .video-embed {
+            width: 100%;
+            height: 250px;
+            background: #000;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Image Styling */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .hero-content {
+                flex-direction: column;
+            }
+            .hero-images {
+                justify-content: center;
+            }
+            .hero-img {
+                width: 60px;
+                height: 60px;
+            }
+            section { padding: 2rem 0; }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full shadow-lg z-100">
+        <div class="container flex-between">
+            <div class="text-xl font-bold" style="background: linear-gradient(135deg, #2563eb, #9333ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🏛️ सागर पाचर्णे</div>
+            <div class="flex gap-4">
+                <a href="#about" class="text-gray-700 hover:text-blue-600">परिचय</a>
+                <a href="#portfolio" class="text-gray-700 hover:text-blue-600">पोर्टफोलियो</a>
+                <a href="#videos" class="text-gray-700 hover:text-blue-600">वीडिओ</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600">संपर्क</a>
+                <a href="admin-fast.html" class="btn btn-sm btn-primary">प्रशासक</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <img src="assets/images/logo.jpg" alt="Logo" style="max-width: 150px; height: auto; margin-bottom: 2rem; animation: slideInDown 0.6s ease-out;">
+                    <h1 class="animate-slide-in-down">सागर पाचर्णे</h1>
+                    <p class="animate-slide-in-up" style="animation-delay: 0.2s;">युवासेना जिल्हाप्रमुख, मावळ लोकसभा</p>
+                    <div class="btn-group justify-center">
+                        <a href="#about" class="btn btn-primary">आणखी जाणून घ्या</a>
+                        <a href="#contact" class="btn" style="background: white; color: #2563eb;">संपर्कात या</a>
+                    </div>
+                </div>
+                <div class="hero-images">
+                    <img src="assets/images/balashaeb.jpg" alt="Balasaheb" class="hero-img" title="Balasaheb">
+                    <img src="assets/images/anad dighe.jpg" alt="Anand Dighe" class="hero-img" title="Anand Dighe">
+                    <img src="assets/images/eknath shinde.jpg" alt="Eknath Shinde" class="hero-img" title="Eknath Shinde">
+                    <img src="assets/images/shrirang appa.jpg" alt="Shrirang Barne" class="hero-img" title="Shrirang Barne">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gray-50">
+        <div class="container">
+            <h2>परिचय</h2>
+            <div class="grid grid-2 mb-8">
+                <div class="animate-scale-in" style="background: linear-gradient(135deg, #e0e7ff, #f3e8ff); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                    <img id="profileImg" src="assets/images/sagar.jpg" alt="सागर पाचर्णे" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem;">
+                    <div id="profilePlaceholder" style="text-align: center; padding: 2rem; display: none;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📷</div>
+                        <p style="color: #6b7280; font-weight: 600;">सागर पाचर्णे</p>
+                    </div>
+                </div>
+                <div class="grid grid-1">
+                    <div class="card animate-scale-in">
+                        <div class="icon">🎯</div>
+                        <h3>दृष्टिकोन</h3>
+                        <p>जिल्ह्याचा सर्वांगीण विकास आणि युवकांचे सशक्तिकरण करणे.</p>
+                    </div>
+                    <div class="card animate-scale-in stagger-1">
+                        <div class="icon">⚡</div>
+                        <h3>अनुभव</h3>
+                        <p>समाज सेवेत १५+ वर्षांचा व्यापक अनुभव आणि सराव.</p>
+                    </div>
+                    <div class="card animate-scale-in stagger-2">
+                        <div class="icon">💪</div>
+                        <h3>प्रतिबद्धता</h3>
+                        <p>स्थानिक समस्यांचे निराकरण आणि क्षेत्राचा विकास.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2>राजकीय कार्य</h2>
+            <div class="grid grid-3">
+                <div class="card animate-slide-in-up">
+                    <img src="assets/images/347bebab-2da8-4d80-9c54-a057f5a257fd.jpg" alt="राजकीय संघटन" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">🏛️</div>
+                    <h3>राजकीय संघटन</h3>
+                    <p>शिवसेना संघटनेचे शक्तिशाली आणि लोकप्रिय नेतृत्व तयार करणे.</p>
+                </div>
+                <div class="card animate-slide-in-up stagger-1">
+                    <img src="assets/images/903f840a-2a62-466a-8fbe-3099935068ba.jpg" alt="शिक्षा आणि जागृती" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">🎓</div>
+                    <h3>शिक्षा आणि जागृती</h3>
+                    <p>युवकांमध्ये राजकीय जागृती आणि सामाजिक सचेतता निर्माण करणे.</p>
+                </div>
+                <div class="card animate-slide-in-up stagger-2">
+                    <img src="assets/images/ef7c4a57-038a-44af-9ebd-f49c1b2aa9eb.jpg" alt="स्वास्थ्य सेवा" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">🏥</div>
+                    <h3>स्वास्थ्य सेवा</h3>
+                    <p>सर्वांसाठी उत्तम स्वास्थ्य सेवा उपलब्ध करून देणे.</p>
+                </div>
+                <div class="card animate-slide-in-up stagger-1">
+                    <img src="assets/images/sagar.jpg" alt="कृषी विकास" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">🌾</div>
+                    <h3>कृषी विकास</h3>
+                    <p>शेतकऱ्यांचा विकास आणि कृषि उत्पादन वाढवणे.</p>
+                </div>
+                <div class="card animate-slide-in-up stagger-2">
+                    <img src="assets/images/samajik-karya.jpg" alt="सामाजिक कल्याण" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">❤️</div>
+                    <h3>सामाजिक कल्याण</h3>
+                    <p>वंचित वर्गांचे कल्याण आणि सामाजिक समानता.</p>
+                </div>
+                <div class="card animate-slide-in-up stagger-3">
+                    <img src="assets/images/347bebab-2da8-4d80-9c54-a057f5a257fd.jpg" alt="विकास परियोजना" style="width: 100%; height: 150px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" onerror="this.style.display='none';">
+                    <div class="icon">🏗️</div>
+                    <h3>विकास परियोजना</h3>
+                    <p>स्थानिक समस्यांचे निराकरण आणि क्षेत्राचा सर्वांगीण विकास.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="bg-gray-50">
+        <div class="container">
+            <h2>📷 सामाजिक कार्य गैलरी</h2>
+            <div class="grid grid-2">
+                <div class="animate-scale-in" style="background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); min-height: 280px; display: flex; align-items: center; justify-content: center;">
+                    <img id="gallery1Img" src="assets/images/sagar.jpg" alt="पोर्टफोलियो" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem;">
+                    <div id="gallery1Placeholder" style="text-align: center; padding: 2rem; display: none;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🖼️</div>
+                        <p style="color: #6b7280; font-weight: 600;">पोर्टफोलियो</p>
+                    </div>
+                </div>
+                <div class="animate-scale-in stagger-1" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); min-height: 280px; display: flex; align-items: center; justify-content: center;">
+                    <img id="gallery2Img" src="assets/images/samajik-karya.jpg" alt="समाजिक कार्य" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem;">
+                    <div id="gallery2Placeholder" style="text-align: center; padding: 2rem; display: none;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">❤️</div>
+                        <p style="color: #6b7280; font-weight: 600;">समाजिक कार्य</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section id="videos" class="bg-purple-50">
+        <div class="container">
+            <h2>🎥 वीडिओ गैलरी</h2>
+            <div id="videoGallery" class="grid grid-3">
+                <div class="text-center py-12 col-span-3">
+                    <p class="text-gray-500 font-semibold">🎬 कोणतीही व्हिडिओ उपलब्ध नाही</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="bg-gray-50">
+        <div class="container">
+            <h2>मुख्य उपलब्धी</h2>
+            <div class="grid grid-4">
+                <div class="text-center card animate-scale-in">
+                    <div class="stat-number">50+</div>
+                    <p class="font-semibold text-gray-700">सामाजिक कार्यक्रम</p>
+                </div>
+                <div class="text-center card animate-scale-in stagger-1">
+                    <div class="stat-number">100+</div>
+                    <p class="font-semibold text-gray-700">लाभार्थी पारिवार</p>
+                </div>
+                <div class="text-center card animate-scale-in stagger-2">
+                    <div class="stat-number">25+</div>
+                    <p class="font-semibold text-gray-700">गाव विकास</p>
+                </div>
+                <div class="text-center card animate-scale-in stagger-3">
+                    <div class="stat-number">1000+</div>
+                    <p class="font-semibold text-gray-700">युवक सदस्य</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>संपर्कात या</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>📧 संपर्क फॉर्म</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>नाव</label>
+                            <input type="text" placeholder="आपले नाव">
+                        </div>
+                        <div class="form-group">
+                            <label>ईमेल</label>
+                            <input type="email" placeholder="आपली ईमेल">
+                        </div>
+                        <div class="form-group">
+                            <label>संदेश</label>
+                            <textarea placeholder="आपला संदेश" style="height: 120px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">पाठवा</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>📍 संपर्क माहिती</h3>
+                    <div class="mb-4">
+                        <p class="font-semibold">📞 फोन</p>
+                        <p class="text-gray-600">+91 9766038466</p>
+                    </div>
+                    <div class="mb-4">
+                        <p class="font-semibold">📧 ईमेल</p>
+                        <p class="text-gray-600">sagar@example.com</p>
+                    </div>
+                    <div class="mb-4">
+                        <p class="font-semibold">📍 पता</p>
+                        <p class="text-gray-600">मावळ, पुणे जिल्हा<br>महाराष्ट्र, भारत</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold mb-2">सोशल मीडिया</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-blue-600">Facebook</a>
+                            <a href="#" class="text-blue-600">Twitter</a>
+                            <a href="#" class="text-blue-600">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center">
+        <div class="container">
+            <p>&copy; 2024 सागर पाचर्णे. सर्व अधिकार सुरक्षित.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load Videos from localStorage
+        function loadVideoGallery() {
+            const videos = JSON.parse(localStorage.getItem('videos')) || [];
+            const gallery = document.getElementById('videoGallery');
+
+            if (videos.length === 0) {
+                gallery.innerHTML = '<div class="text-center py-12 col-span-3"><p class="text-gray-500 font-semibold">🎬 कोणतीही व्हिडिओ उपलब्ध नाही</p></div>';
+                return;
+            }
+
+            gallery.innerHTML = '';
+            videos.forEach((video, index) => {
+                const card = document.createElement('div');
+                card.className = 'video-card animate-scale-in';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <iframe 
+                        class="video-embed"
+                        src="${video.embedUrl}?autoplay=0" 
+                        title="${video.title}" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                    <div class="video-info">
+                        <h3>${video.title}</h3>
+                        <p class="text-gray-600 text-sm mb-2">${video.description || 'विवरण उपलब्ध नाही'}</p>
+                        <p class="text-gray-500 text-xs">📅 ${video.date}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        // Handle image loading with fallback
+        function handleImageError(imgId, placeholderId) {
+            const img = document.getElementById(imgId);
+            const placeholder = document.getElementById(placeholderId);
+            if (img && placeholder) {
+                img.style.display = 'none';
+                placeholder.style.display = 'block';
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            loadVideoGallery();
+            
+            // Set up image error handlers
+            const profileImg = document.getElementById('profileImg');
+            const gallery1Img = document.getElementById('gallery1Img');
+            const gallery2Img = document.getElementById('gallery2Img');
+            
+            if (profileImg) {
+                profileImg.onerror = () => handleImageError('profileImg', 'profilePlaceholder');
+            }
+            if (gallery1Img) {
+                gallery1Img.onerror = () => handleImageError('gallery1Img', 'gallery1Placeholder');
+            }
+            if (gallery2Img) {
+                gallery2Img.onerror = () => handleImageError('gallery2Img', 'gallery2Placeholder');
+            }
+        });
+
+        // Listen for storage changes (for live updates)
+        window.addEventListener('storage', () => {
+            loadVideoGallery();
+        });
+    </script>
+</body>
+</html>

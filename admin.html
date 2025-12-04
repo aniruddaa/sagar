@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>प्रशासक पैनल - सागर पाचर्णे</title>
+    <link rel="stylesheet" href="framework.css">
+    <style>
+        /* Admin Specific Styles */
+        body { padding-top: 70px; }
+        
+        nav { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        nav a { color: white; }
+        nav a:hover { color: #bfdbfe; }
+        
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn:hover {
+            color: #2563eb;
+        }
+        
+        .tab-btn.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2563eb;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            border: none;
+        }
+        
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+        
+        .tab-content {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full shadow-lg z-100">
+        <div class="container flex-between">
+            <div class="flex gap-4 align-center">
+                <h1 class="text-white text-xl font-bold">🏛️ प्रशासक</h1>
+            </div>
+            <div>
+                <button onclick="logout()" class="btn btn-sm" style="background: white; color: #2563eb;">लॉग आउट</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container py-8">
+        <!-- Login Section -->
+        <div id="loginSection" class="card" style="max-width: 400px; margin: 100px auto;">
+            <div class="card-header text-center">🔐 प्रशासक लॉगिन</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>उपयोगकर्ता नाम</label>
+                    <input type="text" id="username" placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label>पासवर्ड</label>
+                    <input type="password" id="password" placeholder="admin123">
+                </div>
+                <button onclick="login()" class="btn btn-primary w-full">लॉगिन करें</button>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+            <!-- Tab Navigation -->
+            <div style="background: white; border-bottom: 1px solid #e5e7eb; margin-bottom: 2rem; border-radius: 0.5rem;">
+                <div class="flex flex-wrap">
+                    <button onclick="switchTab('contacts')" class="tab-btn active">📧 संपर्क</button>
+                    <button onclick="switchTab('medical')" class="tab-btn">🏥 चिकित्सा सहायता</button>
+                    <button onclick="switchTab('videos')" class="tab-btn">🎥 वीडिओ</button>
+                    <button onclick="switchTab('statistics')" class="tab-btn">📊 आंकड़े</button>
+                </div>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div id="contactsTab" class="tab-content">
+                <h2 class="mb-6">📧 संपर्क प्रबंधन</h2>
+                <div class="grid grid-2 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-label">कुल संपर्क</div>
+                        <div class="stat-number" id="totalContacts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">आज के संपर्क</div>
+                        <div class="stat-number" id="todayContacts">0</div>
+                    </div>
+                </div>
+                <button onclick="openContactModal()" class="btn btn-primary mb-4">➕ नया संपर्क जोड़ें</button>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>नाम</th>
+                                    <th>फोन</th>
+                                    <th>ईमेल</th>
+                                    <th>प्रकार</th>
+                                    <th>तारीख</th>
+                                    <th>क्रिया</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactsTableBody">
+                                <tr><td colspan="6" class="text-center text-gray-500">कोई संपर्क नहीं</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Tab -->
+            <div id="medicalTab" class="tab-content hidden">
+                <h2 class="mb-6">🏥 चिकित्सा सहायता</h2>
+                <div class="grid grid-2 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-label">कुल विनंत्या</div>
+                        <div class="stat-number" id="totalRequests">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">प्रलंबित</div>
+                        <div class="stat-number" id="pendingRequests">0</div>
+                    </div>
+                </div>
+                <button onclick="openMedicalModal()" class="btn btn-primary mb-4">➕ नई विनंती जोड़ें</button>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>नाम</th>
+                                    <th>समस्या</th>
+                                    <th>प्राथमिकता</th>
+                                    <th>स्थिति</th>
+                                    <th>तारीख</th>
+                                    <th>क्रिया</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medicalTableBody">
+                                <tr><td colspan="6" class="text-center text-gray-500">कोई विनंती नहीं</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div id="videosTab" class="tab-content hidden">
+                <h2 class="mb-6">🎥 वीडिओ गैलरी</h2>
+                <div class="grid grid-2 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-label">कुल वीडिओ</div>
+                        <div class="stat-number" id="totalVideos">0</div>
+                    </div>
+                </div>
+                <button onclick="openVideoModal()" class="btn btn-primary mb-4">➕ नई वीडिओ जोड़ें</button>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>शीर्षक</th>
+                                    <th>विवरण</th>
+                                    <th>YouTube URL</th>
+                                    <th>तारीख</th>
+                                    <th>क्रिया</th>
+                                </tr>
+                            </thead>
+                            <tbody id="videosTableBody">
+                                <tr><td colspan="5" class="text-center text-gray-500">कोई वीडिओ नहीं</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="statisticsTab" class="tab-content hidden">
+                <h2 class="mb-6">📊 आंकड़े</h2>
+                <div class="grid grid-3 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-label">कुल संपर्क</div>
+                        <div class="stat-number" id="statTotalContacts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">कुल विनंत्या</div>
+                        <div class="stat-number" id="statTotalRequests">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">कुल वीडिओ</div>
+                        <div class="stat-number" id="statTotalVideos">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content card">
+            <div class="modal-header">नया संपर्क</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>नाम</label>
+                    <input type="text" id="contactName" placeholder="नाम दर्ज करें">
+                </div>
+                <div class="form-group">
+                    <label>फोन</label>
+                    <input type="tel" id="contactPhone" placeholder="फोन नंबर दर्ज करें">
+                </div>
+                <div class="form-group">
+                    <label>ईमेल</label>
+                    <input type="email" id="contactEmail" placeholder="ईमेल दर्ज करें">
+                </div>
+                <div class="form-group">
+                    <label>प्रकार</label>
+                    <select id="contactType">
+                        <option>-- प्रकार चुनें --</option>
+                        <option>व्यक्तिगत</option>
+                        <option>व्यावसायिक</option>
+                        <option>अन्य</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="addContact()" class="btn btn-primary flex-1">जोड़ें</button>
+                <button onclick="closeContactModal()" class="btn btn-gray flex-1">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Modal -->
+    <div id="medicalModal" class="modal">
+        <div class="modal-content card">
+            <div class="modal-header">नई चिकित्सा विनंती</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>नाम</label>
+                    <input type="text" id="medicalName" placeholder="नाम दर्ज करें">
+                </div>
+                <div class="form-group">
+                    <label>समस्या</label>
+                    <textarea id="medicalIssue" placeholder="समस्या का विवरण" style="height: 80px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>प्राथमिकता</label>
+                    <select id="medicalPriority">
+                        <option>सामान्य</option>
+                        <option>महत्वाचे</option>
+                        <option>जरूरी</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="addMedicalRequest()" class="btn btn-primary flex-1">जोड़ें</button>
+                <button onclick="closeMedicalModal()" class="btn btn-gray flex-1">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content card">
+            <div class="modal-header">नई वीडिओ</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>शीर्षक</label>
+                    <input type="text" id="videoTitle" placeholder="वीडिओ का शीर्षक">
+                </div>
+                <div class="form-group">
+                    <label>YouTube URL</label>
+                    <input type="text" id="videoUrl" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label>विवरण</label>
+                    <textarea id="videoDescription" placeholder="वीडिओ का विवरण" style="height: 80px;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="addVideo()" class="btn btn-primary flex-1">जोड़ें</button>
+                <button onclick="closeVideoModal()" class="btn btn-gray flex-1">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let isLoggedIn = false;
+        let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+        let medicalRequests = JSON.parse(localStorage.getItem('medicalRequests')) || [];
+        let videos = JSON.parse(localStorage.getItem('videos')) || [];
+
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Login Function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                isLoggedIn = true;
+                sessionStorage.setItem('adminToken', 'true');
+                showAdminDashboard();
+            } else {
+                alert('अमान्य उपयोगकर्ता नाम या पासवर्ड!');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            sessionStorage.removeItem('adminToken');
+            showLoginPage();
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            loadContacts();
+            loadMedicalRequests();
+            loadVideos();
+            updateStatistics();
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('contactsTab').classList.add('hidden');
+            document.getElementById('medicalTab').classList.add('hidden');
+            document.getElementById('videosTab').classList.add('hidden');
+            document.getElementById('statisticsTab').classList.add('hidden');
+
+            // Show selected tab
+            if (tabName === 'contacts') {
+                document.getElementById('contactsTab').classList.remove('hidden');
+                loadContacts();
+            } else if (tabName === 'medical') {
+                document.getElementById('medicalTab').classList.remove('hidden');
+                loadMedicalRequests();
+            } else if (tabName === 'videos') {
+                document.getElementById('videosTab').classList.remove('hidden');
+                loadVideos();
+            } else if (tabName === 'statistics') {
+                document.getElementById('statisticsTab').classList.remove('hidden');
+            }
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Contact Management
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('show');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('show');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactType').value = '';
+        }
+
+        function addContact() {
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const email = document.getElementById('contactEmail').value;
+            const type = document.getElementById('contactType').value;
+
+            if (!name || !phone) {
+                alert('कृपया सभी आवश्यक फील्ड भरें!');
+                return;
+            }
+
+            const contact = {
+                id: Date.now(),
+                name,
+                phone,
+                email,
+                type,
+                date: new Date().toLocaleDateString('mr-IN'),
+                status: 'क्रियाशील'
+            };
+
+            contacts.push(contact);
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            closeContactModal();
+            loadContacts();
+            updateStatistics();
+            alert('संपर्क यशस्वीरित्या जोडला गेला!');
+        }
+
+        function loadContacts() {
+            contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+            const tbody = document.getElementById('contactsTableBody');
+            tbody.innerHTML = '';
+
+            if (contacts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-gray-500">कोई संपर्क नहीं</td></tr>';
+                return;
+            }
+
+            contacts.forEach(contact => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${contact.name}</td>
+                    <td>${contact.phone}</td>
+                    <td>${contact.email}</td>
+                    <td>${contact.type}</td>
+                    <td>${contact.date}</td>
+                    <td>
+                        <button onclick="deleteContact(${contact.id})" class="btn btn-sm btn-danger">हटवा</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateStatistics();
+        }
+
+        function deleteContact(id) {
+            if (confirm('हा संपर्क हटवायचा?')) {
+                contacts = contacts.filter(c => c.id !== id);
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+                loadContacts();
+                alert('संपर्क हटवला गेला!');
+            }
+        }
+
+        // Medical Management
+        function openMedicalModal() {
+            document.getElementById('medicalModal').classList.add('show');
+        }
+
+        function closeMedicalModal() {
+            document.getElementById('medicalModal').classList.remove('show');
+            document.getElementById('medicalName').value = '';
+            document.getElementById('medicalIssue').value = '';
+        }
+
+        function addMedicalRequest() {
+            const name = document.getElementById('medicalName').value;
+            const issue = document.getElementById('medicalIssue').value;
+            const priority = document.getElementById('medicalPriority').value;
+
+            if (!name || !issue) {
+                alert('कृपया सभी आवश्यक फील्ड भरें!');
+                return;
+            }
+
+            const request = {
+                id: Date.now(),
+                name,
+                issue,
+                priority,
+                status: 'प्रलंबित',
+                date: new Date().toLocaleDateString('mr-IN')
+            };
+
+            medicalRequests.push(request);
+            localStorage.setItem('medicalRequests', JSON.stringify(medicalRequests));
+            closeMedicalModal();
+            loadMedicalRequests();
+            updateStatistics();
+            alert('विनंती यशस्वीरित्या जोडली गेली!');
+        }
+
+        function loadMedicalRequests() {
+            medicalRequests = JSON.parse(localStorage.getItem('medicalRequests')) || [];
+            const tbody = document.getElementById('medicalTableBody');
+            tbody.innerHTML = '';
+
+            if (medicalRequests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-gray-500">कोई विनंती नहीं</td></tr>';
+                return;
+            }
+
+            medicalRequests.forEach(req => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${req.name}</td>
+                    <td>${req.issue.substring(0, 30)}...</td>
+                    <td>${req.priority}</td>
+                    <td>${req.status}</td>
+                    <td>${req.date}</td>
+                    <td>
+                        <button onclick="deleteMedicalRequest(${req.id})" class="btn btn-sm btn-danger">हटवा</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateStatistics();
+        }
+
+        function deleteMedicalRequest(id) {
+            if (confirm('ही विनंती हटवायची?')) {
+                medicalRequests = medicalRequests.filter(r => r.id !== id);
+                localStorage.setItem('medicalRequests', JSON.stringify(medicalRequests));
+                loadMedicalRequests();
+                alert('विनंती हटवली गेली!');
+            }
+        }
+
+        // Video Management
+        function openVideoModal() {
+            document.getElementById('videoModal').classList.add('show');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('show');
+            document.getElementById('videoTitle').value = '';
+            document.getElementById('videoUrl').value = '';
+            document.getElementById('videoDescription').value = '';
+        }
+
+        function extractYouTubeVideoId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function addVideo() {
+            const title = document.getElementById('videoTitle').value;
+            const url = document.getElementById('videoUrl').value;
+            const description = document.getElementById('videoDescription').value;
+
+            if (!title || !url) {
+                alert('कृपया शीर्षक आणि URL प्रविष्ट करा!');
+                return;
+            }
+
+            const videoId = extractYouTubeVideoId(url);
+            if (!videoId) {
+                alert('कृपया वैध YouTube URL प्रविष्ट करा!');
+                return;
+            }
+
+            const video = {
+                id: Date.now(),
+                title,
+                description,
+                youtubeUrl: url,
+                videoId,
+                embedUrl: `https://www.youtube.com/embed/${videoId}`,
+                date: new Date().toLocaleDateString('mr-IN')
+            };
+
+            videos.push(video);
+            localStorage.setItem('videos', JSON.stringify(videos));
+            closeVideoModal();
+            loadVideos();
+            updateStatistics();
+            alert('वीडिओ यशस्वीरित्या जोडली गेली!');
+        }
+
+        function loadVideos() {
+            videos = JSON.parse(localStorage.getItem('videos')) || [];
+            const tbody = document.getElementById('videosTableBody');
+            tbody.innerHTML = '';
+
+            if (videos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-500">कोई वीडिओ नहीं</td></tr>';
+                return;
+            }
+
+            videos.forEach(video => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${video.title}</td>
+                    <td>${video.description || '—'}</td>
+                    <td><a href="${video.youtubeUrl}" target="_blank">लिंक</a></td>
+                    <td>${video.date}</td>
+                    <td>
+                        <button onclick="deleteVideo(${video.id})" class="btn btn-sm btn-danger">हटवा</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateStatistics();
+        }
+
+        function deleteVideo(id) {
+            if (confirm('ही वीडिओ हटवायची?')) {
+                videos = videos.filter(v => v.id !== id);
+                localStorage.setItem('videos', JSON.stringify(videos));
+                loadVideos();
+                alert('वीडिओ हटवली गेली!');
+            }
+        }
+
+        function updateStatistics() {
+            contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+            medicalRequests = JSON.parse(localStorage.getItem('medicalRequests')) || [];
+            videos = JSON.parse(localStorage.getItem('videos')) || [];
+
+            const today = new Date().toLocaleDateString('mr-IN');
+            const todayContacts = contacts.filter(c => c.date === today).length;
+
+            document.getElementById('totalContacts').textContent = contacts.length;
+            document.getElementById('todayContacts').textContent = todayContacts;
+            document.getElementById('totalRequests').textContent = medicalRequests.length;
+            document.getElementById('pendingRequests').textContent = medicalRequests.filter(r => r.status === 'प्रलंबित').length;
+            document.getElementById('totalVideos').textContent = videos.length;
+
+            document.getElementById('statTotalContacts').textContent = contacts.length;
+            document.getElementById('statTotalRequests').textContent = medicalRequests.length;
+            document.getElementById('statTotalVideos').textContent = videos.length;
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            const sessionToken = sessionStorage.getItem('adminToken');
+            if (sessionToken) {
+                isLoggedIn = true;
+                showAdminDashboard();
+            } else {
+                showLoginPage();
+            }
+        });
+
+        // Modal click outside to close
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'contactModal') closeContactModal();
+            if (e.target.id === 'medicalModal') closeMedicalModal();
+            if (e.target.id === 'videoModal') closeVideoModal();
+        });
+    </script>
+</body>
+</html>
